@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WastraNusa</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f5ef;
+    color: #38291f;
+}
+
+header {
+    background: #6b422c;
+    color: white;
+    padding: 22px 6%;
+}
+
+header h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #f0dfcf;
+}
+
+.container {
+    padding: 25px 6%;
+}
+
+.banner {
+    background: #ead8c4;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 180px;
+    margin-bottom: 30px;
+}
+
+.banner-text {
+    padding: 25px;
+    flex: 1;
+}
+
+.banner-text h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.banner-text p {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.banner img {
+    width: 40%;
+    height: 180px;
+    object-fit: cover;
+}
+
+h2.section-title {
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.category {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #eee2d5;
+    transition: .2s;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+}
+
+.category img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.category h3 {
+    padding: 12px 5px;
+    font-size: 14px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #eee2d5;
+    transition: .2s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+}
+
+.product img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    background: #ead8c4;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    min-height: 34px;
+    line-height: 1.4;
+}
+
+.price {
+    color: #a45e32;
+    font-weight: bold;
+    margin-top: 9px;
+    font-size: 15px;
+}
+
+.sold {
+    font-size: 11px;
+    color: #888;
+    margin-top: 7px;
+}
+
+.detail {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.detail-content {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.detail img {
+    width: 40%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.detail-info {
+    flex: 1;
+}
+
+.detail-info h2 {
+    margin-bottom: 12px;
+}
+
+.detail-info p {
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.detail-price {
+    color: #a45e32;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    background: #6b422c;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #875b40;
+}
+
+.back {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 850px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .banner img {
+        width: 38%;
+    }
+
+    .banner-text h2 {
+        font-size: 20px;
+    }
+
+    .categories {
+        gap: 8px;
+    }
+
+    .category img {
+        height: 85px;
+    }
+
+    .category h3 {
+        font-size: 12px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product img {
+        height: 135px;
+    }
+
+    .detail-content {
+        flex-direction: column;
+    }
+
+    .detail img {
+        width: 100%;
+        max-height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>WastraNusa</h1>
+    <p>Keindahan Budaya dalam Setiap Karya</p>
+</header>
+
+<div class="container" id="home">
+
+    <div class="banner">
+        <div class="banner-text">
+            <h2>Jelajahi Warisan Nusantara</h2>
+            <p>Temukan keindahan pakaian adat, aksesoris, dan kain batik khas Indonesia.</p>
+        </div>
+        <img src="https://sintesakonveksi.com/info/wp-content/uploads/2024/06/apa-yang-dimaksud-dengan-pakaian-adat-3.jpg" alt="Pakaian adat Nusantara">
+    </div>
+
+    <h2 class="section-title">Kategori Pilihan</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterCategory('Pakaian')">
+            <img src="https://iluminasi.com/img/upload/sumala-kisah-nyata.jpg" alt="Pakaian adat">
+            <h3>Pakaian</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Aksesoris')">
+            <img src="https://blog.inivie.com/wp-content/uploads/2025/11/KERAJINAN-PERAK-CANVA-1024x683.jpg" alt="Aksesoris tradisional">
+            <h3>Aksesoris</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Kain Batik')">
+            <img src="https://down-id.img.susercontent.com/file/b434d91a302255b0d866efa72b271bc1" alt="Kain batik">
+            <h3>Kain Batik</h3>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="productTitle">Produk Pilihan</h2>
+    <div class="products" id="productList"></div>
+
+    <div class="detail" id="detail">
+        <button class="back" onclick="backToProducts()">← Kembali</button>
+        <div class="detail-content">
+            <img id="detailImage" src="" alt="Foto produk">
+            <div class="detail-info">
+                <h2 id="detailName"></h2>
+                <div class="detail-price" id="detailPrice"></div>
+                <p id="detailDescription"></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const products = [
+    {
+        name: "Set Pakaian Adat Jawa",
+        category: "Pakaian",
+        price: "Rp350.000",
+        sold: "Terjual 120",
+        image: "https://iluminasi.com/img/upload/sumala-kisah-nyata.jpg",
+        description: "Pakaian adat tradisional Jawa yang menampilkan keindahan busana khas Nusantara."
+    },
+    {
+        name: "Beskap Sunda Pria",
+        category: "Pakaian",
+        price: "Rp275.000",
+        sold: "Terjual 85",
+        image: "https://i.pinimg.com/originals/bc/cc/a3/bccca3119bc3384d99189eb3419602f2.jpg",
+        description: "Beskap pria dengan gaya tradisional yang cocok untuk acara adat."
+    },
+    {
+        name: "Kebaya Jawa Merah",
+        category: "Pakaian",
+        price: "Rp320.000",
+        sold: "Terjual 95",
+        image: "https://www.radarpena.co.id/upload/646313bc2522e1bca96ac9467251cbf9.jpg",
+        description: "Kebaya tradisional dengan warna merah yang menampilkan nuansa budaya Jawa."
+    },
+    {
+        name: "Beskap Jawa Orange",
+        category: "Pakaian",
+        price: "Rp290.000",
+        sold: "Terjual 70",
+        image: "https://images.booqablecdn.com/uploads/4694379199ed425fafdccb4f3a546f67/photo/photo/1d63acc6-8417-4645-8a75-ab90bac599ce/upload.jpeg",
+        description: "Busana beskap tradisional pria dengan desain khas Jawa."
+    },
+    {
+        name: "Kebaya Putih Bordir",
+        category: "Pakaian",
+        price: "Rp310.000",
+        sold: "Terjual 110",
+        image: "https://fitinline.com/data/article/20260415/asal-usul-kebaya-indonesia.webp",
+        description: "Kebaya putih dengan detail bordir yang menggambarkan keanggunan busana tradisional."
+    },
+    {
+        name: "Perhiasan Tradisional",
+        category: "Aksesoris",
+        price: "Rp150.000",
+        sold: "Terjual 60",
+        image: "https://images3.bonhams.com/image?src=Images%2Flive%2F2019-09%2F16%2F24914592-170-1.jpg&width=580",
+        description: "Perhiasan dengan sentuhan seni dan ciri khas budaya tradisional."
+    },
+    {
+        name: "Kalung Perak Bali",
+        category: "Aksesoris",
+        price: "Rp125.000",
+        sold: "Terjual 90",
+        image: "https://blog.inivie.com/wp-content/uploads/2025/11/KERAJINAN-PERAK-CANVA-1024x683.jpg",
+        description: "Kerajinan perak khas Bali dengan nilai seni dan budaya."
+    },
+    {
+        name: "Kalung Batik",
+        category: "Aksesoris",
+        price: "Rp85.000",
+        sold: "Terjual 45",
+        image: "https://kuka.co.id/asset/product_photo/b123a8d2af996b9a3412d6425a5cd997.jpeg",
+        description: "Aksesoris kalung dengan perpaduan motif batik khas Indonesia."
+    },
+    {
+        name: "Tas Anyaman Bali",
+        category: "Aksesoris",
+        price: "Rp110.000",
+        sold: "Terjual 75",
+        image: "https://cdn.iichi.com/r/w/640/item/2423176/it-6a16d9b0baca0-1200.jpg",
+        description: "Tas anyaman dengan sentuhan kerajinan tradisional."
+    },
+    {
+        name: "Gelang Perak Etnik",
+        category: "Aksesoris",
+        price: "Rp95.000",
+        sold: "Terjual 55",
+        image: "https://shopsunakajewelryid.com/cdn/shop/products/DSCF0633_1080x.JPG?v=1712988144",
+        description: "Gelang perak dengan desain etnik yang terinspirasi dari budaya Nusantara."
+    },
+    {
+        name: "Batik Motif Bunga",
+        category: "Kain Batik",
+        price: "Rp120.000",
+        sold: "Terjual 130",
+        image: "https://www.tirakita.com/bl_btik/Photos/bl_btik_195_7bb.jpg",
+        description: "Kain batik bermotif bunga yang memiliki corak indah dan khas."
+    },
+    {
+        name: "Batik Kawung Truntum",
+        category: "Kain Batik",
+        price: "Rp145.000",
+        sold: "Terjual 100",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7qul4-lgqcyfdyuprg03",
+        description: "Kain batik dengan perpaduan motif Kawung dan Truntum."
+    },
+    {
+        name: "Batik Mega Mendung",
+        category: "Kain Batik",
+        price: "Rp160.000",
+        sold: "Terjual 115",
+        image: "https://i.pinimg.com/originals/45/37/8a/45378a6516cb947b1f92fed32c8d85e4.jpg",
+        description: "Batik khas Cirebon dengan motif awan Mega Mendung."
+    },
+    {
+        name: "Batik Motif Cirebon",
+        category: "Kain Batik",
+        price: "Rp135.000",
+        sold: "Terjual 80",
+        image: "https://i.etsystatic.com/20643914/r/il/024269/5830519885/il_1588xN.5830519885_kywv.jpg",
+        description: "Kain batik dengan motif khas Cirebon yang kaya akan nilai budaya."
+    },
+    {
+        name: "Batik Parang dan Kawung",
+        category: "Kain Batik",
+        price: "Rp175.000",
+        sold: "Terjual 95",
+        image: "https://down-id.img.susercontent.com/file/id-11134207-8224t-mg94h6kenkzyb0",
+        description: "Perpaduan motif Parang dan Kawung yang menjadi bagian dari warisan batik Indonesia."
+    }
+];
+
+const productList = document.getElementById("productList");
+const detail = document.getElementById("detail");
+
+function showProducts(data) {
+    productList.innerHTML = "";
+
+    data.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "product";
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}"
+                 onerror="this.src='https://placehold.co/400x300/e9d8c5/6b422c?text=Foto+Produk'">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <div class="price">${product.price}</div>
+                <div class="sold">${product.sold}</div>
+            </div>
+        `;
+
+        card.onclick = () => showDetail(product);
+        productList.appendChild(card);
+    });
+}
+
+function filterCategory(category) {
+    const filtered = products.filter(p => p.category === category);
+    document.getElementById("productTitle").textContent = category;
+    showProducts(filtered);
+
+    detail.style.display = "none";
+    productList.style.display = "grid";
+
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showDetail(product) {
+    productList.style.display = "none";
+    document.getElementById("productTitle").style.display = "none";
+
+    detail.style.display = "block";
+    document.getElementById("detailImage").src = product.image;
+    document.getElementById("detailName").textContent = product.name;
+    document.getElementById("detailPrice").textContent = product.price;
+    document.getElementById("detailDescription").textContent = product.description;
+
+    detail.scrollIntoView({ behavior: "smooth" });
+}
+
+function backToProducts() {
+    detail.style.display = "none";
+    productList.style.display = "grid";
+    document.getElementById("productTitle").style.display = "block";
+}
+
+showProducts(products);
+</script>
+
+</body>
+</html>
